@@ -17,7 +17,7 @@ grep -qF "RS_PUB_KEY: &str = \"${KEY}\";" "$cfg"
 grep -qF "RwLock::new(\"${APP_NAME}\".to_owned())" "$cfg"
 
 # Servidor de cuentas (libreta de direcciones compartida): rustdesk-api en el VPS
-API_URL="http://${SERVER}:21114"
+API_URL="https://soporte.infodomo.org"
 sed -i -E "s|^(    )\"https://admin\.rustdesk\.com\"\.to_owned\(\)$|\1\"${API_URL}\".to_owned()|" src/common.rs
 grep -qF "\"${API_URL}\".to_owned()" src/common.rs
 
