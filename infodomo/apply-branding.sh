@@ -21,6 +21,11 @@ API_URL="https://soporte.infodomo.org"
 sed -i -E "s|^(    )\"https://admin\.rustdesk\.com\"\.to_owned\(\)$|\1\"${API_URL}\".to_owned()|" src/common.rs
 grep -qF "\"${API_URL}\".to_owned()" src/common.rs
 
+# hbbs de código abierto no inicia el intercambio de claves por TCP: con sesión iniciada
+# el cliente esperaba 18 s y fallaba con "deadline has elapsed". Esperar 3 s y seguir.
+sed -i 's|    match timeout(READ_TIMEOUT, conn.next()).await? {|    match timeout(3_000, conn.next()).await.ok().flatten() {|' src/common.rs
+grep -qF 'match timeout(3_000, conn.next()).await.ok().flatten() {' src/common.rs
+
 b=infodomo
 cp "$b/icon.png" res/icon.png
 cp "$b/32x32.png" res/32x32.png

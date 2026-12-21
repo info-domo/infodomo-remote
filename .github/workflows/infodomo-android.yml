@@ -8,6 +8,7 @@ name: info-domo Android build
     - infodomo-branding
     paths:
     - flutter/android/**
+    - infodomo/**
     - .github/workflows/infodomo-android.yml
 permissions:
   contents: write
